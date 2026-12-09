@@ -52,7 +52,7 @@ STAGES: list[Stage] = [
         title="1. Market research",
         gate_question="Is this concept worth launching? (Go / adjust / no-go)",
         tasks=[
-            Task("market_researcher", "Research the landscape in Aix-en-Provence for this event idea and give a verdict."),
+            Task("market_researcher", "Research the landscape in the project's city for this event idea and give a verdict."),
         ],
     ),
     Stage(
@@ -68,7 +68,7 @@ STAGES: list[Stage] = [
         title="3. Venues, speakers & budget",
         gate_question="Which venue (and speaker/topic) do you pick, and do you approve the budget?",
         tasks=[
-            Task("venue_scout", "Shortlist venues in Aix that fit the approved concept."),
+            Task("venue_scout", "Shortlist venues in the project's city that fit the approved concept."),
             Task(
                 "speaker_scout",
                 "Propose topics and where to source speakers or workshop hosts for the approved concept.",
@@ -82,7 +82,7 @@ STAGES: list[Stage] = [
         title="4. Admin & marketing",
         gate_question="Is the admin checklist OK and is the copy ready to publish (by you)?",
         tasks=[
-            Task("legal_admin", "Prepare the French admin & compliance checklist for this event."),
+            Task("legal_admin", "Prepare the local admin & compliance checklist for this event."),
             Task("marketing_copywriter", "Write the bilingual event page, social posts and promotion calendar."),
         ],
     ),

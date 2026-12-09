@@ -76,6 +76,15 @@ Every project (and every chat with an expert) has a **city**. The agents' prompt
 - Agents can only use the tools listed in their front matter (web search/fetch). Everything else is denied.
 - Cost per run and per project is shown in the UI.
 
+## Tests
+
+```bash
+uv pip install -p .venv -r requirements-dev.txt
+.venv/bin/python -m pytest
+```
+
+Tests use a temporary data folder and never call Claude, so they're free and fast.
+
 ## Public page (GitHub Pages)
 
 The public landing page is published from `docs/index.html`. It is built from the live agent files,
