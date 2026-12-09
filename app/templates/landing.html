@@ -1,0 +1,259 @@
+<title>Curious Gatherings</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a rooftop skyline hero, then a left-to-right pipeline "route" with gates, then an expert roster. */
+:root {
+  --stone: #f1eee6;        /* Aix limestone */
+  --stone-2: #e6e1d4;
+  --ink: #1d2419;          /* plane-tree shade */
+  --ink-soft: #55604c;
+  --victoire: #4b4f9c;     /* Cezanne's mountain blue-violet */
+  --victoire-soft: #dcdcf0;
+  --sun: #d9a13b;          /* gate / human decision */
+  --sun-soft: #f6e6c4;
+  --card: #fbfaf6;
+  --line: #d6d0c0;
+  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body: "Instrument Sans", "Helvetica Neue", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --stone: #151a14; --stone-2: #1c2219; --ink: #ecebe2; --ink-soft: #a8ae9c;
+  --victoire: #9da2ea; --victoire-soft: #2a2d52; --sun: #e7b452; --sun-soft: #3a2f17;
+  --card: #1b2119; --line: #333b2e; color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --stone: #151a14; --stone-2: #1c2219; --ink: #ecebe2; --ink-soft: #a8ae9c;
+  --victoire: #9da2ea; --victoire-soft: #2a2d52; --sun: #e7b452; --sun-soft: #3a2f17;
+  --card: #1b2119; --line: #333b2e; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--stone); color: var(--ink); font: 16px/1.6 var(--body); margin: 0; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--display); line-height: 1.08; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.6rem); font-weight: 800; letter-spacing: -0.02em; }
+h3 { font-size: 1.2rem; font-weight: 700; }
+p { margin: 0; }
+a { color: var(--victoire); }
+.eyebrow { font: 500 .78rem/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--victoire); }
+.lead { font-size: 1.15rem; color: var(--ink-soft); max-width: 62ch; }
+section { padding-block: clamp(56px, 8vw, 96px); }
+.sec-head { display: grid; gap: 14px; margin-bottom: 40px; max-width: 760px; }
+
+/* Hero */
+.hero { position: relative; overflow: hidden; margin-top: calc(-1 * env(safe-area-inset-top, 0px)); padding-top: calc(env(safe-area-inset-top, 0px) + 28px); background: linear-gradient(180deg, var(--victoire-soft) 0%, var(--stone) 78%); }
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.mark { font: 800 1.1rem var(--display); letter-spacing: -.01em; }
+.mark span { color: var(--victoire); }
+.nav .tag { font: .8rem var(--mono); color: var(--ink-soft); }
+.hero-body { display: grid; gap: 22px; padding-block: clamp(48px, 9vw, 110px) 24px; max-width: 900px; position: relative; z-index: 1; }
+.hero h1 { font-size: clamp(2.5rem, 6.6vw, 5rem); font-weight: 800; letter-spacing: -0.035em; }
+.hero h1 em { font-style: normal; color: var(--victoire); }
+.hero h1 .gate-word { background: linear-gradient(transparent 62%, var(--sun-soft) 62%); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: 500 .85rem var(--body); padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); }
+.skyline { display: block; width: 100%; height: auto; margin-top: -10px; }
+.skyline .far { fill: var(--victoire); opacity: .28; }
+.skyline .near { fill: var(--victoire); opacity: .55; }
+.skyline .ground { fill: var(--stone); }
+.skyline-label { font: .72rem var(--mono); color: var(--ink-soft); text-align: right; margin-top: -34px; position: relative; padding-bottom: 12px; }
+
+/* Formats */
+.formats { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.format { background: var(--card); padding: 22px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.format .size { font: .75rem var(--mono); color: var(--ink-soft); }
+
+/* Pipeline */
+.route { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; position: relative; }
+.route::before { content: ""; position: absolute; left: 0; right: 0; top: 23px; border-top: 2px dashed var(--line); }
+.step { position: relative; padding-right: 18px; display: grid; gap: 10px; align-content: start; min-width: 0; }
+.step .num { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--victoire); color: var(--stone); font: 700 1.1rem var(--display); position: relative; z-index: 1; }
+.step .who { display: flex; flex-wrap: wrap; gap: 6px; }
+.step .who code { font: .72rem var(--mono); background: var(--victoire-soft); color: var(--ink); padding: 2px 7px; border-radius: 5px; }
+.gate { border-left: 3px solid var(--sun); background: var(--sun-soft); padding: 8px 10px; border-radius: 0 8px 8px 0; font-size: .88rem; }
+.gate b { font: 600 .7rem var(--mono); letter-spacing: .1em; text-transform: uppercase; display: block; color: var(--ink-soft); }
+.para { font: .72rem var(--mono); color: var(--ink-soft); }
+.decide { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 44px; }
+.decide div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: grid; gap: 4px; }
+.decide strong { font-family: var(--display); font-size: 1.05rem; }
+.decide span { color: var(--ink-soft); font-size: .93rem; }
+
+/* Experts */
+.roster { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 1060px) { .roster { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .roster { grid-template-columns: 1fr; } }
+.expert { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: grid; grid-template-rows: auto auto 1fr auto; gap: 12px; min-width: 0; }
+.expert .top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.expert .stage { font: .72rem var(--mono); color: var(--victoire); white-space: nowrap; }
+.expert p { color: var(--ink-soft); font-size: .95rem; }
+.expert .meta { display: grid; justify-items: start; gap: 8px; border-top: 1px dashed var(--line); padding-top: 12px; }
+.pill { font: .72rem var(--mono); padding: 3px 8px; border-radius: 6px; background: var(--stone-2); color: var(--ink-soft); }
+.pill.web { background: var(--victoire-soft); color: var(--ink); }
+.file { font: .78rem var(--mono); color: var(--ink-soft); }
+
+/* Principles + tech */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.rules { list-style: none; padding: 0; margin: 0; display: grid; gap: 18px; }
+.rules li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; }
+.rules li::before { content: ""; width: 12px; height: 12px; margin-top: 7px; border-radius: 3px; background: var(--sun); }
+.rules strong { display: block; font-family: var(--display); }
+.rules span { color: var(--ink-soft); }
+pre { background: var(--ink); color: var(--stone); border-radius: 14px; padding: 20px; overflow-x: auto; font: .82rem/1.6 var(--mono); margin: 0; }
+pre .k { color: var(--sun); }
+pre .c { opacity: .6; }
+.stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+
+footer { border-top: 1px solid var(--line); padding-block: 32px 48px; color: var(--ink-soft); font-size: .9rem; }
+footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+  .route { grid-template-columns: 1fr; gap: 26px; }
+  .route::before { left: 23px; right: auto; top: 0; bottom: 0; border-top: 0; border-left: 2px dashed var(--line); }
+  .step { grid-template-columns: 48px 1fr; padding-right: 0; column-gap: 16px; }
+  .step > *:not(.num) { grid-column: 2; }
+  .step .num { grid-row: 1 / span 5; }
+  .split, .decide { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero h1 { animation: rise .7s ease-out both; }
+  @keyframes rise { from { transform: translateY(12px); opacity: .4; } to { transform: none; opacity: 1; } }
+}
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="nav">
+      <div class="mark">Curious <span>Gatherings</span></div>
+      <div class="tag">local language + English</div>
+    </div>
+    <div class="hero-body">
+      <div class="eyebrow">Gatherings for any city</div>
+      <h1>Small, curious, delicious events. Planned by <em>AI experts</em>, decided by a <span class="gate-word">human</span>.</h1>
+      <p class="lead">Science talks over a beer, women's tables of eight, hands-on workshops and networking that feels like a night out, in the city where you live. Behind the scenes, a team of {{ agents|length }} specialised AI agents researches each city and prepares each event. A local organizer approves every step.</p>
+      <div class="chips">
+        {% for key, label in formats.items() if key != 'other' %}<span class="chip">{{ label }}</span>{% endfor %}
+      </div>
+    </div>
+  </div>
+  <svg class="skyline" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+    <path class="far" d="M0 220 V150 H70 V120 H110 L130 100 L150 120 V150 H230 V90 H250 V60 L262 40 L274 60 V90 H294 V150 H380 V130 H460 V112 Q500 70 540 112 V150 H640 V100 H700 V150 H780 V124 H840 V80 H860 V124 H900 V150 H990 V110 L1030 90 L1070 110 V150 H1160 V70 H1180 V44 L1190 30 L1200 44 V70 H1220 V150 H1300 V118 H1360 V150 H1440 V220 Z"/>
+    <path class="near" d="M0 220 V176 H90 V164 H170 V180 H260 V160 L300 146 L340 160 V182 H450 V168 H540 V184 H640 V170 L680 156 L720 170 V182 H830 V166 H930 V180 H1040 V162 H1120 V178 H1230 V168 L1270 154 L1310 168 V182 H1440 V220 Z"/>
+    <rect class="ground" x="0" y="210" width="1440" height="10"/>
+  </svg>
+  <div class="wrap"><div class="skyline-label">First city: Aix-en-Provence · next: yours</div></div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">The events</div>
+        <h2>Formats for people who'd rather talk than network</h2>
+        <p class="lead">Inspired by the easy, fun mixers of Washington DC and the European apéro. Every format adapts to its city, and food and good local places run through all of them.</p>
+      </div>
+      <div class="formats">
+        <div class="format"><h3>Science &amp; Beer talks</h3><p>Two short, accessible talks by local researchers in a bar, then questions and mingling.</p><span class="size">30–40 guests · monthly</span></div>
+        <div class="format"><h3>Women's table of 8</h3><p>A curated dinner for eight women in a different restaurant each time. Small on purpose.</p><span class="size">8 guests · twice a month</span></div>
+        <div class="format"><h3>Workshops</h3><p>Local specialities, regional wine, cooking with a local chef, crafts. Learn something with your hands.</p><span class="size">10–16 guests</span></div>
+        <div class="format"><h3>Fun networking</h3><p>Outdoor games and drinks, "bring a problem" apéros, themed happy hours. Nobody needs a pitch.</p><span class="size">30–60 guests</span></div>
+        <div class="format"><h3>Entrepreneurs &amp; coffee</h3><p>Morning coffees and founder meetups for people building something in their city.</p><span class="size">10–25 guests</span></div>
+        <div class="format"><h3>Food experiences</h3><p>Supper clubs and restaurant takeovers that show off the city's kitchens.</p><span class="size">12–30 guests</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background: var(--stone-2);">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">How an event gets made</div>
+        <h2>{{ stages|length }} stages, {{ stages|length }} gates</h2>
+        <p class="lead">Each idea becomes a project that moves through the same route. At every stage, expert agents prepare the work, some of them in parallel. Then the project stops at a gate until the organizer decides.</p>
+      </div>
+      <div class="route">
+        {% for s in stages %}
+        <div class="step">
+          <div class="num">{{ loop.index }}</div>
+          <h3>{{ s.title.split('. ', 1)[1] }}</h3>
+          <div class="who">{% for t in s.tasks %}<code>{{ agents[t.agent].title if t.agent in agents else t.agent }}</code>{% endfor %}</div>
+          {% if s.tasks|length > 1 %}<div class="para">runs in parallel</div>{% endif %}
+          <div class="gate"><b>Gate</b>{{ s.gate_question }}</div>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="decide">
+        <div><strong>Approve</strong><span>The organizer's notes (the chosen name, price, venue) become binding decisions for every later expert.</span></div>
+        <div><strong>Request changes</strong><span>Selected experts redo their work with the feedback. Earlier versions are kept.</span></div>
+        <div><strong>Edit or reject</strong><span>Rewrite any output by hand before approving, or stop the project.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="eyebrow">The team</div>
+        <h2>{{ agents|length }} expert agents</h2>
+        <p class="lead">Each expert is one Markdown file: a role, a method, an output format and the tools it may use. They all share one brief about the city and its events, so the same team can plan for any city. Each ends its work with the decisions it needs from the organizer.</p>
+      </div>
+      <div class="roster">
+        {% for a in roster %}
+        <article class="expert">
+          <div class="top"><h3>{{ a.agent.title }}</h3><span class="stage">stage {{ a.stage }}</span></div>
+          <p>{{ a.agent.description }}</p>
+          <div></div>
+          <div class="meta">
+            {% if a.agent.tools %}<span class="pill web">web research</span>{% else %}<span class="pill">writes from the brief</span>{% endif %}
+            <span class="file">agents/{{ a.agent.name }}.md</span>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section style="background: var(--stone-2);">
+    <div class="wrap split">
+      <div>
+        <div class="sec-head" style="margin-bottom: 28px;">
+          <div class="eyebrow">Ground rules</div>
+          <h2>The agents prepare. People decide.</h2>
+        </div>
+        <ul class="rules">
+          <li><div><strong>A human at every gate</strong><span>Nothing moves to the next stage without an explicit decision.</span></div></li>
+          <li><div><strong>No outreach on its own</strong><span>Agents never contact venues or speakers, book anything or publish anything. They draft; the organizer sends.</span></div></li>
+          <li><div><strong>Sources, not guesses</strong><span>Research agents cite links and flag anything they could not verify as "to confirm".</span></div></li>
+          <li><div><strong>Local and bilingual</strong><span>Real neighbourhoods, local rules and prices in the local currency. Copy in the local language and in English.</span></div></li>
+          <li><div><strong>Limited tools and budgets</strong><span>Each expert can only use the tools in its file, and every run has a spending cap.</span></div></li>
+        </ul>
+      </div>
+      <div>
+        <div class="sec-head" style="margin-bottom: 28px;">
+          <div class="eyebrow">Under the hood</div>
+          <h2>Built with the Claude Agent SDK</h2>
+        </div>
+        <pre><span class="c"># agents/venue_scout.md</span>
+---
+<span class="k">name:</span> venue_scout
+<span class="k">title:</span> Venue &amp; Food Scout
+<span class="k">model:</span> claude-opus-5-5
+<span class="k">effort:</span> medium
+<span class="k">tools:</span> [WebSearch, WebFetch]
+---
+You are a venue and food scout who
+knows the city's restaurants and bars...</pre>
+        <p class="lead" style="margin-top: 18px; font-size: 1rem;">A Python orchestrator runs each expert with the Claude Agent SDK, streams its activity live and saves the result. A small web control room shows every stage, the experts' work and the gate buttons.</p>
+        <div class="stack"><span class="pill">Python</span><span class="pill">Claude Agent SDK</span><span class="pill">FastAPI</span><span class="pill">Markdown agents</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Curious Gatherings · starting in Aix-en-Provence</span>
+    <span>Events first. Agents behind the scenes.</span>
+  </div>
+</footer>

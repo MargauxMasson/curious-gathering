@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }}{% endblock %}
+{% block content %}
+<div class="project-head">
+  <div>
+    <a href="/" class="muted small">← Projects</a>
+    <h1>{{ project.title }}</h1>
+    <div class="muted">📍 {{ project.city or default_city }} · {{ formats.get(project.format, project.format) }}</div>
+  </div>
+  <div class="head-right">
+    <span id="status" class="badge"></span>
+    <span id="cost" class="muted small"></span>
+    <a class="btn" href="/projects/{{ project.id }}/export.md">Export .md</a>
+    <form method="post" action="/projects/{{ project.id }}/delete" onsubmit="return confirm('Delete this project permanently?')">
+      <button class="btn ghost">Delete</button>
+    </form>
+  </div>
+</div>
+
+<details class="card brief"><summary>Brief</summary><p class="pre">{{ project.brief or '(empty)' }}</p></details>
+
+<div class="layout">
+  <aside class="timeline" id="timeline"></aside>
+  <section id="stage-view"></section>
+</div>
+
+<section class="card">
+  <h3>Decision log</h3>
+  <ul id="decisions" class="list small"></ul>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>initProject("{{ project.id }}");</script>
+{% endblock %}

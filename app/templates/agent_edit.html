@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Edit {{ name }}{% endblock %}
+{% block content %}
+<a href="/agents" class="muted small">← Experts</a>
+<h1>agents/{{ name }}.md</h1>
+{% if saved %}<div class="notice ok">Saved. The next run uses this version.</div>{% endif %}
+<form method="post" class="stack">
+  <textarea name="content" rows="32" class="mono">{{ content }}</textarea>
+  <p class="small muted">Front matter: <code>model</code> (e.g. claude-opus-5-5, claude-sonnet-5-5), <code>effort</code> (low/medium/high/xhigh/max),
+    <code>tools</code> (built-in Agent SDK tools, e.g. [WebSearch, WebFetch]), <code>max_turns</code>.</p>
+  <button class="btn primary">Save</button>
+</form>
+{% endblock %}

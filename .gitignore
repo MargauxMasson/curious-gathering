@@ -1,0 +1,16 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local data (projects, chats) and environment
+data/
+.venv/
+__pycache__/
+*.pyc
+
+# Local editor / tool config
+.claude/
+.DS_Store

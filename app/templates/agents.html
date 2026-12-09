@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Experts{% endblock %}
+{% block content %}
+<h1>Expert agents</h1>
+<p class="muted">Each expert is a Markdown file in <code>agents/</code>. Edit its prompt, model and tools here or in your editor.
+<code>agents/_shared_context.md</code> is added to every expert.</p>
+
+<div class="agent-grid">
+  {% for a in agents.values() %}
+  <div class="card agent">
+    <h3>{{ a.title }}</h3>
+    <p class="small">{{ a.description }}</p>
+    <div class="meta small muted">
+      <code>{{ a.name }}.md</code> · {{ a.model }} · effort {{ a.effort }}<br>
+      tools: {{ a.tools|join(', ') if a.tools else 'none' }}
+    </div>
+    <div class="row">
+      <form method="post" action="/chats" class="row" style="margin:0">
+        <input type="hidden" name="agent" value="{{ a.name }}">
+        <input name="city" list="city-list" value="{{ default_city }}" aria-label="City" style="width:150px">
+        <button class="btn primary">Ask this expert</button>
+      </form>
+      <a class="btn" href="/agents/{{ a.name }}">Edit</a>
+    </div>
+  </div>
+  {% endfor %}
+  <div class="card agent">
+    <h3>Add an expert</h3>
+    <form method="post" action="/agents" class="stack">
+      <input name="name" placeholder="e.g. Wine Pairing Sommelier" required>
+      <button class="btn">Create .md file</button>
+    </form>
+    <p class="small muted">To include a new expert in the pipeline, add a <code>Task</code> in <code>app/pipeline.py</code>.</p>
+  </div>
+</div>
+
+<datalist id="city-list">{% for c in cities %}<option value="{{ c.name }}">{% endfor %}</datalist>
+
+<section class="card">
+  <h2>City profiles</h2>
+  <p class="muted small">A city profile (<code>cities/&lt;city&gt;.md</code>) gives every expert trusted local knowledge: places, partners,
+    calendar, language, currency and rules. Cities without a profile still work; the experts research them.</p>
+  <ul class="list">
+    {% for c in cities %}<li><a href="/cities/{{ c.slug }}">{{ c.name }}</a>{% if c.country %} <span class="muted small">· {{ c.country }}</span>{% endif %}</li>{% endfor %}
+  </ul>
+  <form method="post" action="/cities" class="row">
+    <input name="name" placeholder="City, e.g. Lyon" required style="max-width:220px">
+    <input name="country" placeholder="Country" style="max-width:180px">
+    <button class="btn">Add city profile</button>
+  </form>
+</section>
+
+{% if chats %}
+<section class="card">
+  <h2>Recent conversations</h2>
+  <ul class="list">
+    {% for c in chats[:20] %}
+    <li><a href="/chats/{{ c.id }}">{{ agents[c.agent].title if c.agent in agents else c.agent }}</a>
+      <span class="muted small">· {{ c.city or default_city }}</span>
+      <span class="muted small">· {{ c.messages[0].text[:90] if c.messages else 'empty' }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

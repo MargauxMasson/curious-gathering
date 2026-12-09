@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}City · {{ slug }}{% endblock %}
+{% block content %}
+<a href="/agents" class="muted small">← Experts &amp; cities</a>
+<h1>cities/{{ slug }}.md</h1>
+{% if saved %}<div class="notice ok">Saved. The next run in this city uses this version.</div>{% endif %}
+<form method="post" class="stack">
+  <textarea name="content" rows="32" class="mono">{{ content }}</textarea>
+  <p class="small muted">Everything below the front matter is added to every expert's instructions for projects in this city.
+    Keep it factual: places, partners, the event scene, the calendar, language, currency and local rules.</p>
+  <button class="btn primary">Save</button>
+</form>
+{% endblock %}

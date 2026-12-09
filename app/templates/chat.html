@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Chat · {{ agent.title if agent else chat.agent }}{% endblock %}
+{% block content %}
+<a href="/agents" class="muted small">← Experts</a>
+<h1>{{ agent.title if agent else chat.agent }}</h1>
+<p class="muted small">📍 {{ chat.city or default_city }} · {{ agent.description if agent else '' }} <span id="chat-cost"></span></p>
+<div id="messages" class="chat"></div>
+<form id="chat-form" class="chat-form">
+  <textarea id="chat-input" rows="3" placeholder="Ask anything, e.g. 'Find 5 rooftop or terrace bars in Aix for a summer mixer of 40 people'"></textarea>
+  <button class="btn primary" id="chat-send">Send</button>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>initChat("{{ chat.id }}");</script>
+{% endblock %}

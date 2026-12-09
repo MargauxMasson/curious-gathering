@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+{% if not has_key %}
+<div class="notice">
+  No <code>ANTHROPIC_API_KEY</code> found in <code>.env</code>. The agents will try your existing Claude
+  login; if runs fail with an authentication error, copy <code>.env.example</code> to <code>.env</code> and add your key.
+</div>
+{% endif %}
+
+<div class="grid-2">
+  <section class="card">
+    <h2>Launch a new event project</h2>
+    <form method="post" action="/projects" class="stack">
+      <label>Working title
+        <input name="title" required placeholder="e.g. Science & Pints Aix - Climate night">
+      </label>
+      <label>City
+        <input name="city" list="city-list" value="{{ default_city }}" required placeholder="e.g. Lyon, Lisbon, Washington DC">
+        <datalist id="city-list">{% for c in cities %}<option value="{{ c.name }}">{% endfor %}</datalist>
+        <span class="muted small">Cities with a profile: {% for c in cities %}<a href="/cities/{{ c.slug }}">{{ c.name }}</a>{% if not loop.last %}, {% endif %}{% endfor %}. Any other city works too; the agents research it.</span>
+      </label>
+      <label>Format
+        <select name="format">
+          {% for key, label in formats.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}
+        </select>
+      </label>
+      <label>Brief: your idea, audience, constraints, dates, budget
+        <textarea name="brief" rows="6" placeholder="Monthly talk in a central bar, 30-40 people, bilingual, Thursday evenings, ~10 with a drink..."></textarea>
+      </label>
+      <button class="btn primary">Create &amp; start research →</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Pipeline</h2>
+    <p class="muted">Each stage runs expert agents, then stops at a <strong>gate</strong>: you approve, request changes or reject.</p>
+    <ol class="pipeline">
+      {% for s in stages %}
+      <li><strong>{{ s.title }}</strong>
+        <div class="muted small">{% for t in s.tasks %}{{ agents[t.agent].title if t.agent in agents else t.agent }}{% if t.formats %}*{% endif %}{% if not loop.last %} · {% endif %}{% endfor %}</div>
+        <div class="gate small">⛩ {{ s.gate_question }}</div>
+      </li>
+      {% endfor %}
+    </ol>
+    <p class="muted small">* only for talks, workshops and entrepreneur meetups.</p>
+  </section>
+</div>
+
+{% if open_gates %}
+<section class="card highlight">
+  <h2>Waiting for your decision ({{ open_gates|length }})</h2>
+  <ul class="list">
+    {% for p in open_gates %}
+    <li><a href="/projects/{{ p.id }}">{{ p.title }}</a>
+      <span class="badge {{ p.status }}">{{ p.status|replace('_',' ') }}</span>
+      <span class="muted small">{{ stages[p.stage_index].title if p.stage_index < stages|length else '' }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+<section class="card">
+  <h2>All projects</h2>
+  {% if projects %}
+  <table class="table">
+    <thead><tr><th>Project</th><th>City</th><th>Format</th><th>Stage</th><th>Status</th><th>Cost</th></tr></thead>
+    <tbody>
+    {% for p in projects %}
+      <tr>
+        <td><a href="/projects/{{ p.id }}">{{ p.title }}</a></td>
+        <td>{{ p.city or default_city }}</td>
+        <td>{{ formats.get(p.format, p.format) }}</td>
+        <td>{{ stages[p.stage_index].title if p.stage_index < stages|length else 'Complete' }}</td>
+        <td><span class="badge {{ p.status }}">{{ p.status|replace('_',' ') }}</span></td>
+        <td>${{ '%.2f'|format(p.total_cost_usd or 0) }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted">No projects yet. Start one on the left.</p>
+  {% endif %}
+</section>
+{% endblock %}
