@@ -84,6 +84,7 @@ uv pip install -p .venv -r requirements-dev.txt
 ```
 
 Tests use a temporary data folder and never call Claude, so they're free and fast.
+GitHub runs them on every push ([.github/workflows/tests.yml](.github/workflows/tests.yml)).
 
 ## Public page (GitHub Pages)
 
