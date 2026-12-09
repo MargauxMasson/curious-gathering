@@ -48,6 +48,16 @@ def page(request: Request, template: str, **ctx) -> HTMLResponse:
                                                          "cities": list_cities(), "default_city": DEFAULT_CITY, **ctx})
 
 
+def get_chat_or_404(chat_id: str) -> dict:
+    try:
+        chat = store.load(store.CHATS_DIR, chat_id)
+    except ValueError:
+        chat = None
+    if chat is None:
+        raise HTTPException(404, "Chat not found")
+    return chat
+
+
 def get_project_or_404(project_id: str) -> dict:
     try:
         project = store.load(store.PROJECTS_DIR, project_id)
@@ -217,9 +227,7 @@ def chat_create(agent: str = Form(...), city: str = Form(DEFAULT_CITY)):
 
 @app.get("/chats/{chat_id}", response_class=HTMLResponse)
 def chat_page(request: Request, chat_id: str):
-    chat = store.load(store.CHATS_DIR, chat_id)
-    if chat is None:
-        raise HTTPException(404)
+    chat = get_chat_or_404(chat_id)
     agent = load_agents().get(chat["agent"])
     return page(request, "chat.html", chat=chat, agent=agent)
 
@@ -307,9 +315,7 @@ def api_edit_output(project_id: str, stage_key: str, agent_name: str, body: Outp
 
 @app.get("/api/chats/{chat_id}")
 def api_chat(chat_id: str):
-    chat = store.load(store.CHATS_DIR, chat_id)
-    if chat is None:
-        raise HTTPException(404)
+    chat = get_chat_or_404(chat_id)
     for m in chat["messages"]:
         m["html"] = render_md(m["text"])
     return chat
@@ -319,6 +325,7 @@ def api_chat(chat_id: str):
 def api_chat_send(chat_id: str, body: ChatMessage):
     if not body.text.strip():
         raise HTTPException(400, "Empty message")
+    get_chat_or_404(chat_id)
     try:
         runner.send_chat(chat_id, body.text.strip())
     except ValueError as exc:

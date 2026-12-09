@@ -335,6 +335,8 @@ async def _chat_turn(chat_id: str, text: str) -> None:
 
 def send_chat(chat_id: str, text: str) -> None:
     chat = store.load(store.CHATS_DIR, chat_id)
+    if chat is None:
+        raise KeyError(chat_id)
     if chat["status"] == "running":
         raise ValueError("The agent is still answering.")
     chat["messages"].append({"role": "user", "text": text, "at": store.now()})
