@@ -75,3 +75,12 @@ Every project (and every chat with an expert) has a **city**. The agents' prompt
 - `MAX_BUDGET_PER_RUN_USD` in `.env` caps the spend of a single agent run (default $3).
 - Agents can only use the tools listed in their front matter (web search/fetch). Everything else is denied.
 - Cost per run and per project is shown in the UI.
+
+## Public page (GitHub Pages)
+
+The public landing page is published from `docs/index.html`. It is built from the live agent files,
+so rebuild it after changing agents or the landing template, then commit and push:
+
+```bash
+.venv/bin/python scripts/build_public.py
+```
