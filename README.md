@@ -1,8 +1,27 @@
 # Curious Gatherings: agent control room
 
+[![Tests](https://github.com/MargauxMasson/curious-gathering/actions/workflows/tests.yml/badge.svg)](https://github.com/MargauxMasson/curious-gathering/actions/workflows/tests.yml)
+[![Public page](https://img.shields.io/badge/public%20page-live-2ea44f)](https://margauxmasson.github.io/curious-gathering/)
+
 A team of expert AI agents, built on the **Claude Agent SDK** (Python), that helps you design and
 launch events in any city (starting with Aix-en-Provence), plus a web app where you run the pipeline and make the
 **gate decisions** yourself.
+
+## Status
+
+**v0.1: the agent team, gated pipeline and control room work end-to-end, for any city.**
+
+| Phase | What | Status |
+|---|---|---|
+| 0 | 8 expert agents, one `.md` file each, plus shared context | Done |
+| 1 | Gated 5-stage pipeline and orchestrator on the Claude Agent SDK | Done |
+| 2 | Web control room: gate decisions, revisions, editing outputs, chat with any expert | Done |
+| 3 | Multi-city: city field per project and chat, `cities/*.md` profiles | Done |
+| 4 | Public landing page, hosted on GitHub Pages | Done |
+| 5 | Test suite and CI on every push | Done |
+| 6 | First real project (Science & Pints, Aix-en-Provence) through all 5 gates | In progress |
+
+149 tests, green on every push. They never call Claude. 8 experts, 5 gates, 1 city profile so far.
 
 ## Quick start
 
